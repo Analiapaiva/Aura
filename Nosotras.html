@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotras - Aura Creativa</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --turquoise-primary: #00F5D4;
+            --turquoise-secondary: #00E5CC;
+            --turquoise-dark: #00C4B4;
+            --turquoise-deep: #00A3A3;
+            --turquoise-neon: #00FFE0;
+            --dark-bg: #0A0F1C;
+            --dark-card: #131A2D;
+            --white: #FFFFFF;
+            --text-light: #E2E8F0;
+        }
+        
+        body {
+             font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 15, 28, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 245, 212, 0.1);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 2rem;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:before, .nav-link.active:before {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .about-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0 50px;
+        }
+        
+        .about-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(0, 245, 212, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 255, 224, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(0, 196, 180, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon), var(--white));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        
+        /* Section Styles */
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 800;
+            color: var(--white);
+            font-size: 2.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--turquoise-primary), var(--turquoise-neon));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Founder Cards */
+        .founder-section {
+            padding: 80px 0;
+        }
+        
+        .founder-card {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+            text-align: center;
+        }
+        
+        .founder-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--turquoise-primary), var(--turquoise-neon));
+        }
+        
+        .founder-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 245, 212, 0.15);
+            border-color: rgba(0, 245, 212, 0.3);
+        }
+        
+        .founder-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 25px;
+            border: 5px solid var(--turquoise-primary);
+            box-shadow: 0 10px 20px rgba(0, 245, 212, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .founder-card:hover .founder-img {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 245, 212, 0.4);
+        }
+        
+        .founder-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+        
+        .founder-role {
+            font-size: 1.2rem;
+            color: var(--turquoise-primary);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .founder-bio {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .founder-skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .skill-tag {
+            background: rgba(0, 245, 212, 0.1);
+            color: var(--turquoise-primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 245, 212, 0.2);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background: var(--turquoise-primary);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.3);
+        }
+        
+        /* Mission Section */
+        .mission-section {
+            padding: 80px 0;
+            background: var(--dark-card);
+        }
+        
+        .mission-card {
+            background: rgba(0, 245, 212, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+            height: 100%;
+            transition: all 0.4s ease;
+        }
+        
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 245, 212, 0.1);
+            border-color: rgba(0, 245, 212, 0.3);
+        }
+        
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--turquoise-primary), var(--turquoise-dark));
+            color: var(--dark-bg);
+            font-size: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 245, 212, 0.3);
+        }
+        
+        .mission-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--turquoise-primary);
+        }
+        
+        /* Values Section */
+        .values-section {
+            padding: 80px 0;
+        }
+        
+        .value-item {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--turquoise-primary), var(--turquoise-dark));
+            color: var(--dark-bg);
+            font-size: 1.8rem;
+            box-shadow: 0 8px 15px rgba(0, 245, 212, 0.3);
+        }
+        
+        .value-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--dark-card);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--turquoise-primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-dark));
+            border: none;
+            border-radius: 50px;
+            padding: 15px 35px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.3);
+            margin: 0 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 245, 212, 0.5);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--turquoise-primary);
+            color: var(--turquoise-primary);
+            border-radius: 50px;
+            padding: 13px 33px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            background: transparent;
+            margin: 0 10px;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--turquoise-primary);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 245, 212, 0.3);
+        }
+        
+        
+        footer {
+            background: var(--dark-card);
+            color: var(--text-light);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .footer-brand {
+            
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .footer-description {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--turquoise-primary);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.3);
+        }
+        
+        .footer-links h5 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            color: var(--white);
+        }
+        
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, var(--turquoise-primary), var(--turquoise-neon));
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--turquoise-primary);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-brightness-high"></i> Aura Creativa
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Nosotras.html">Sobre Nosotras</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Portafolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contac.html">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="about-hero-bg"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="hero-title" data-aos="fade-up">Conoce al equipo detrás de Aura Creativa</h1>
+                    <p class="lead" data-aos="fade-up" data-aos-delay="100">
+                        Somos dos apasionadas creativas que transformamos ideas en identidades visuales únicas. 
+                        Nuestra misión es dar vida a la visión de cada cliente a través del diseño y la estrategia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="founder-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestro Equipo</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-5" data-aos="fade-right" data-aos-delay="100">
+                    <div class="founder-card">
+                        <img src="perfil.jpg" alt="Analia Paiva" class="founder-img">
+                        <h3 class="founder-name">Analia Paiva</h3>
+                        <p class="founder-role">Desarrolladora Frontend & UX</p>
+                        <p class="founder-bio">
+                            Especialista en desarrollo frontend, backend y experiencia de usuario. Combina su pasión por el código limpio y la usabilidad para crear experiencias digitales 
+                            que no solo son visualmente atractivas, sino también funcionales e intuitivas.
+                        </p>
+                        <div class="founder-skills">
+                            <span class="skill-tag">Frontend</span>
+                            <span class="skill-tag">Backend</span>
+                            <span class="skill-tag">UX/UI</span>
+                            <span class="skill-tag">Desarrollo Web</span>
+                        </div>
+                        <div class="social-icons">
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-github"></i></a>
+                            <a href="#"><i class="bi bi-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-5" data-aos="fade-left" data-aos-delay="200">
+                    <div class="founder-card">
+                        <img src="WhatsApp Image 2025-11-11 at 16.29.32.jpeg" alt="Camila Cuquejo" class="founder-img">
+                        <h3 class="founder-name">Camila Cuquejo</h3>
+                        <p class="founder-role">Diseñadora & Fotógrafa</p>
+                        <p class="founder-bio">
+                            Creativa visual con formación en diseño gráfico y fotografía. Camila tiene un ojo excepcional para 
+                            los detalles y la composición, especializándose en crear identidades visuales coherentes y memorables 
+                            que capturan la esencia única de cada marca.
+                        </p>
+                        <div class="founder-skills">
+                            <span class="skill-tag">Diseño Gráfico</span>
+                            <span class="skill-tag">Fotografía</span>
+                            <span class="skill-tag">Branding</span>
+                            <span class="skill-tag">Dirección de Arte</span>
+                        </div>
+                        <div class="social-icons">
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-behance"></i></a>
+                            <a href="#"><i class="bi bi-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestra Filosofía</h2>
+            <div class="row">
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <h3 class="mission-title">Nuestra Visión</h3>
+                        <p>Consolidarnos como una agencia reconocida por nuestra capacidad de entender, interpretar y materializar la esencia de cada marca, creando experiencias digitales que conectan con el público de manera genuina y emocional.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+                        <h3 class="mission-title">Nuestra Misión</h3>
+                        <p>Ser la agencia creativa que convierte la esencia y las ideas de nuestros clientes en marcas auténticas, sólidas y memorables. Combinamos creatividad, diseño y tecnología para generar soluciones digitales que expresan quiénes son realmente nuestros clientes y lo que representan.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <h3 class="mission-title">Nuestra Pasión</h3>
+                        <p>Nos apasiona dar vida a las ideas. Creemos que cada marca tiene una historia única que merece ser contada de manera auténtica y visualmente impactante. Transformamos ideas, valores y esencia en identidades visuales únicas y coherentes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestros Valores</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+                        <h4 class="value-title">Creatividad</h4>
+                        <p>Buscamos soluciones innovadoras y pensamiento fuera de lo convencional en cada proyecto. "Creatividad que impulsa tu presencia digital."</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h4 class="value-title">Calidad</h4>
+                        <p>Nos comprometemos con la excelencia en cada detalle y entregable, desde el diseño de logo hasta la gestión completa de la presencia digital.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h4 class="value-title">Colaboración</h4>
+                        <p>Trabajamos en estrecha colaboración con nuestros clientes, haciendo su visión nuestra y reflejando su personalidad y objetivos.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h4 class="value-title">Resultados</h4>
+                        <p>Nos enfocamos en crear diseños que no solo sean bellos, sino que generen impacto real y conecten marcas con su audiencia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title" data-aos="fade-up">¿Listo para transformar tu marca?</h2>
+                    <p class="lead mb-4" data-aos="fade-up" data-aos-delay="100">
+                        Trabajemos juntos para crear una identidad visual que refleje la esencia única de tu negocio.
+                    </p>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <a href="contacto.html" class="btn btn-primary">Iniciar Proyecto</a>
+                        <a href="portafolio.html" class="btn btn-outline-primary">Ver Nuestro Trabajo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <span class="footer-brand">Aura Creativa</span>
+                    <p class="footer-description">Transformamos ideas, valores y esencia en identidades de marca únicas y coherentes.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-behance"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 footer-links">
+                    <h5>Enlaces</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#portafolio">Portafolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>Servicios</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li><a href="#">Branding & Identidad Visual</a></li>
+                        <li><a href="#">Diseño Web & Digital</a></li>
+                        <li><a href="#">Marketing Digital</a></li>
+                        <li><a href="#">Fotografía & Video</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>Contacto</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li><i class="bi bi-geo-alt me-2"></i> Av. Principal 123, Ciudad</li>
+                        <li><i class="bi bi-telephone me-2"></i> +1 234 567 890</li>
+                        <li><i class="bi bi-envelope me-2"></i> hola@auracreativa.com</li>
+                        <li><i class="bi bi-clock me-2"></i> Lun - Vie: 9:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Aura Creativa. Todos los derechos reservados. | Desarrollado con 💙 por el equipo Aura</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS y dependencias -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>

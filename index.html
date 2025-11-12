@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Creativa - Agencia de Marketing y Comunicación Visual</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --turquoise-primary: #005A5A;
+            --turquoise-secondary: #008B8B;
+            --turquoise-dark: #00C4B4;
+            --turquoise-deep: #00A3A3;
+            --turquoise-neon: #00FFE0;
+            --dark-bg: #0A0F1C;
+            --dark-card: #131A2D;
+            --white: #FFFFFF;
+            --text-light: #E2E8F0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark-card);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--turquoise-primary), var(--turquoise-dark));
+            border-radius: 10px;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 15, 28, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 245, 212, 0.1);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(10, 15, 28, 0.98) !important;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 2rem;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:before, .nav-link.active:before {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(0, 245, 212, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 255, 224, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(0, 196, 180, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon), var(--white));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(0, 245, 212, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-dark));
+            border: none;
+            border-radius: 50px;
+            padding: 15px 35px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--turquoise-dark), var(--turquoise-primary));
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover:before {
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 245, 212, 0.5);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--turquoise-primary);
+            color: var(--turquoise-primary);
+            border-radius: 50px;
+            padding: 13px 33px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--turquoise-primary);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 245, 212, 0.3);
+        }
+        
+        /* Service Cards */
+        .service-card {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--turquoise-primary), var(--turquoise-neon));
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 245, 212, 0.15);
+            border-color: rgba(0, 245, 212, 0.3);
+        }
+        
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--turquoise-primary), var(--turquoise-dark));
+            color: var(--dark-bg);
+            font-size: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0, 245, 212, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: rotateY(180deg) scale(1.1);
+        }
+        
+        .service-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+        
+        /* Pinterest Style Portfolio */
+        .portfolio-section {
+            padding: 80px 0;
+            background: var(--dark-bg);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            background: var(--dark-card);
+            cursor: pointer;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 245, 212, 0.2);
+        }
+        
+        .portfolio-media {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-media {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-content {
+            padding: 20px;
+        }
+        
+        .portfolio-category {
+            color: var(--turquoise-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .portfolio-title {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+        
+        /* Video Player */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-overlay i {
+            color: white;
+            font-size: 3rem;
+            background: rgba(0, 245, 212, 0.7);
+            border-radius: 50%;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .video-container:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .video-container:hover .video-overlay i {
+            transform: scale(1.1);
+        }
+        
+        /* Section Titles */
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 800;
+            color: var(--white);
+            font-size: 2.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--turquoise-primary), var(--turquoise-neon));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-card);
+            color: var(--text-light);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .footer-brand {
+           
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .footer-description {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--turquoise-primary);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.3);
+        }
+        
+        .footer-links h5 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            color: var(--white);
+        }
+        
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, var(--turquoise-primary), var(--turquoise-neon));
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--turquoise-primary);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 245, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Particles */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-brand {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-brightness-high"></i> Aura Creativa
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Nosotras.html">Sobre Nosotras</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicios">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portafolio">Portafolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contac.html">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div id="particles-js"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content" data-aos="fade-right" data-aos-duration="1000">
+                    <h1>Transformamos Ideas en Identidades Visuales Únicas</h1>
+                    <p>Somos Aura Creativa, una agencia de marketing y comunicación visual que se especializa en transformar las ideas, valores y esencia de cada cliente en una identidad de marca única y coherente.</p>
+                    <div class="mt-4">
+                        <a href="#servicios" class="btn btn-primary me-3 pulse">Nuestros Servicios</a>
+                        <a href="#portafolio" class="btn btn-outline-primary">Ver Portafolio</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+                    <div class="hero-visual">
+                        <img src="Logo Diseño Diseñadora de Modas Moderno Morado_00001.jpg" alt="Agencia Aura Creativa" class="img-fluid rounded-3 floating" style="box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 2px solid rgba(0,245,212,0.3);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section -->
+    <section id="servicios" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestros Servicios</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h3 class="service-title">Branding & Identidad Visual</h3>
+                        <p class="text-muted">Desarrollamos la identidad completa de tu marca, desde el diseño de logo hasta el manual de marca, asegurando coherencia en todos los puntos de contacto.</p>
+                        <ul class="mt-3">
+                            <li>Diseño de logotipo</li>
+                            <li>Manual de identidad visual</li>
+                            <li>Diseño de papelería corporativa</li>
+                            <li>Packaging y etiquetado</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-laptop"></i>
+                        </div>
+                        <h3 class="service-title">Diseño Web & Digital</h3>
+                        <p class="text-muted">Creamos experiencias digitales atractivas y funcionales que reflejan la esencia de tu marca y convierten visitantes en clientes.</p>
+                        <ul class="mt-3">
+                            <li>Diseño web responsivo</li>
+                            <li>Desarrollo de e-commerce</li>
+                            <li>Landing pages</li>
+                            <li>Optimización SEO</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h3 class="service-title">Marketing Digital & Redes Sociales</h3>
+                        <p class="text-muted">Gestionamos tu presencia digital con estrategias creativas que conectan con tu audiencia y generan resultados medibles.</p>
+                        <ul class="mt-3">
+                            <li>Gestión de redes sociales</li>
+                            <li>Creación de contenido</li>
+                            <li>Campañas publicitarias</li>
+                            <li>Email marketing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portafolio Section -->
+    <section id="portafolio" class="portfolio-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestro Portafolio</h2>
+            <p class="text-center mb-5" data-aos="fade-up" data-aos-delay="100">Descubre algunos de nuestros proyectos más destacados</p>
+            
+            <div class="portfolio-grid">
+                <!-- Proyecto 1 - Branding -->
+                <div class="portfolio-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="Sport Style Instagram Posts & Stories Canva Templates - Bold and Strong.jpg" alt="Branding Cafetería" class="portfolio-media">
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Branding</div>
+                        <h3 class="portfolio-title"></h3>
+                        <p class="portfolio-description">Desarrollo de identidad visual completa para una cafetería local con enfoque en productos artesanales.</p>
+                    </div>
+                </div>
+                
+              <div class="portfolio-grid">
+                <!-- Proyecto 1 - Branding -->
+                <div class="portfolio-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="Sport Style Instagram Posts & Stories Canva Templates - Bold and Strong.jpg" alt="Branding Cafetería" class="portfolio-media">
+                    <div class="portfolio-content">
+                        <div class="portfolio-category">Branding</div>
+                        <h3 class="portfolio-title"></h3>
+                        <p class="portfolio-description">Desarrollo de identidad visual completa para una cafetería local con enfoque en productos artesanales.</p>
+                    </div>
+                </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <span class="footer-brand">Aura Creativa</span>
+                    <p class="footer-description">Transformamos ideas, valores y esencia en identidades de marca únicas y coherentes.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-behance"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 footer-links">
+                    <h5>Enlaces</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#portafolio">Portafolio</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>Servicios</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li><a href="#">Branding & Identidad Visual</a></li>
+                        <li><a href="#">Diseño Web & Digital</a></li>
+                        <li><a href="#">Marketing Digital</a></li>
+                        <li><a href="#">Fotografía & Video</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>Contacto</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li><i class="bi bi-geo-alt me-2"></i> Av. Principal 123, Ciudad</li>
+                        <li><i class="bi bi-telephone me-2"></i> +1 234 567 890</li>
+                        <li><i class="bi bi-envelope me-2"></i> hola@auracreativa.com</li>
+                        <li><i class="bi bi-clock me-2"></i> Lun - Vie: 9:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Aura Creativa. Todos los derechos reservados. | Desarrollado con 💙 por el equipo Aura</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS y dependencias -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Inicializar Particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#00F5D4" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00C4B4",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
+        
+        $(document).ready(function() {
+            // Navbar scroll effect
+            $(window).scroll(function() {
+                if ($(window).scrollTop() > 50) {
+                    $('.navbar').addClass('scrolled');
+                } else {
+                    $('.navbar').removeClass('scrolled');
+                }
+                
+                // Active nav link on scroll
+                var scrollDistance = $(window).scrollTop() + 100;
+                
+                $('section').each(function(i) {
+                    if ($(this).position().top <= scrollDistance) {
+                        $('.navbar-nav .nav-link.active').removeClass('active');
+                        $('.navbar-nav .nav-link').eq(i).addClass('active');
+                    }
+                });
+            }).scroll();
+            
+            // Smooth scrolling for nav links
+            $('a.nav-link').on('click', function(event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    var hash = this.hash;
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 70
+                    }, 800, function() {
+                        window.location.hash = hash;
+                    });
+                }
+            });
+            
+            // Video play on hover
+            $('.video-container').hover(
+                function() {
+                    $(this).find('video')[0].play();
+                },
+                function() {
+                    $(this).find('video')[0].pause();
+                }
+            );
+            
+            // Hover effects
+            $('.service-card, .portfolio-item').hover(
+                function() {
+                    $(this).addClass('animate__animated animate__pulse');
+                },
+                function() {
+                    $(this).removeClass('animate__animated animate__pulse');
+                }
+            );
+            
+            // Typing effect
+            function typeWriter(element, text, speed) {
+                let i = 0;
+                element.innerHTML = '';
+                
+                function typing() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(typing, speed);
+                    }
+                }
+                
+                typing();
+            }
+            
+            // Activar efecto de escritura en el título
+            const heroTitle = document.querySelector('.hero-content h1');
+            if (heroTitle) {
+                const text = heroTitle.innerText;
+                typeWriter(heroTitle, text, 100);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Aura Creativa</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <style>
+        :root {
+            --turquoise-primary: #00F5D4;
+            --turquoise-secondary: #00E5CC;
+            --turquoise-dark: #00C4B4;
+            --turquoise-deep: #00A3A3;
+            --turquoise-neon: #00FFE0;
+            --dark-bg: #0A0F1C;
+            --dark-card: #131A2D;
+            --white: #FFFFFF;
+            --text-light: #E2E8F0;
+        }
+
+        .navbar {
+            background: rgba(10, 15, 28, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 245, 212, 0.1);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(10, 15, 28, 0.98) !important;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 2rem;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-neon));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:before, .nav-link.active:before {
+            width: 100%;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 2.2rem;
+        }
+        
+        .form-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--turquoise-primary), var(--turquoise-neon));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Service Selector Styles */
+        .service-selector-section {
+            background: rgba(0, 245, 212, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .selector-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .selector-header h3 {
+            color: var(--turquoise-primary);
+            margin-bottom: 10px;
+        }
+        
+        .service-slider {
+            margin: 30px 0;
+        }
+        
+        .ui-slider {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            height: 12px;
+            border-radius: 10px;
+        }
+        
+        .ui-slider-range {
+            background: linear-gradient(to right, var(--turquoise-primary), var(--turquoise-neon));
+            border-radius: 10px;
+        }
+        
+        .ui-slider-handle {
+            background: linear-gradient(135deg, var(--turquoise-primary), var(--turquoise-dark));
+            border: 4px solid var(--dark-bg);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            top: -12px;
+            cursor: grab;
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .ui-slider-handle:active {
+            cursor: grabbing;
+            transform: scale(1.1);
+        }
+        
+        .service-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        .service-label {
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex: 1;
+            margin: 0 5px;
+            border: 2px solid transparent;
+        }
+        
+        .service-label.active {
+            background: rgba(0, 245, 212, 0.1);
+            border: 2px solid var(--turquoise-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 245, 212, 0.2);
+        }
+        
+        .service-label .service-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, var(--turquoise-primary), var(--turquoise-dark));
+            color: var(--dark-bg);
+            font-size: 1.3rem;
+            box-shadow: 0 5px 10px rgba(0, 245, 212, 0.3);
+        }
+        
+        .service-label h5 {
+            color: var(--turquoise-primary);
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .service-details {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+        }
+        
+        .service-details h4 {
+            color: var(--turquoise-primary);
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .service-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .feature-item i {
+            color: var(--turquoise-primary);
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+        
+        /* Form Styles */
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+        }
+        
+        .form-control:focus {
+            border-color: var(--turquoise-primary);
+            box-shadow: 0 0 0 0.2rem rgba(0, 245, 212, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .form-label {
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--turquoise-primary);
+            border-color: var(--turquoise-primary);
+        }
+        
+        .invalid-feedback {
+            display: none;
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+        
+        .was-validated .form-control:invalid,
+        .form-control.is-invalid {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+        }
+        
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .form-control.is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--turquoise-primary), var(--turquoise-dark));
+            border: none;
+            border-radius: 50px;
+            padding: 15px 35px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.3);
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 245, 212, 0.5);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            transform: none;
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.3);
+        }
+        
+        .selected-service-display {
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid var(--turquoise-primary);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--turquoise-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 25px;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+            
+            .service-labels {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .service-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-label {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+     
+    <div class="container">
+        <div class="form-container">
+            <h1 class="form-title">Contáctanos</h1>
+            
+            <form id="contactForm" novalidate>
+                <!-- Service Selector Integrated in Form -->
+                <div class="service-selector-section">
+                    <div class="selector-header">
+                        <h3>Selecciona el servicio que necesitas</h3>
+                        <p class="text-muted">Arrastra el control deslizante o haz clic en el servicio</p>
+                    </div>
+                    
+                    <div class="service-slider" id="service-slider"></div>
+                    
+                    <div class="service-labels">
+                        <div class="service-label" data-value="0">
+                            <div class="service-icon">
+                                <i class="bi bi-palette"></i>
+                            </div>
+                            <h5>Branding</h5>
+                        </div>
+                        <div class="service-label" data-value="1">
+                            <div class="service-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <h5>Diseño Web</h5>
+                        </div>
+                        <div class="service-label" data-value="2">
+                            <div class="service-icon">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                            <h5>Marketing Digital</h5>
+                        </div>
+                        <div class="service-label" data-value="3">
+                            <div class="service-icon">
+                                <i class="bi bi-camera"></i>
+                            </div>
+                            <h5>Foto & Video</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="service-details">
+                        <h4 id="service-title">Branding</h4>
+                        
+                        <div class="service-features">
+                            <div>
+                                <h6 style="color: var(--turquoise-primary); margin-bottom: 10px;">Incluye:</h6>
+                                <div id="service-features">
+                                    <!-- Las características del servicio se cargarán aquí -->
+                                </div>
+                            </div>
+                            <div>
+                                <h6 style="color: var(--turquoise-primary); margin-bottom: 10px;">Tiempo:</h6>
+                                <div id="service-timeline">
+                                    <!-- La línea de tiempo se cargará aquí -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Service Display -->
+                <div class="selected-service-display">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Servicio seleccionado: <span id="selected-service-text">Branding</span>
+                </div>
+                
+                <input type="hidden" id="selected-service" name="selected-service" value="Branding">
+                
+                <!-- Contact Information -->
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3">
+                        <label for="name" class="form-label">Nombre completo *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                        <div class="invalid-feedback">Por favor ingresa tu nombre completo.</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label">Correo electrónico *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <div class="invalid-feedback">Por favor ingresa un correo electrónico válido.</div>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3">
+                        <label for="phone" class="form-label">Teléfono</label>
+                        <input type="tel" class="form-control" id="phone" name="phone">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="company" class="form-label">Empresa</label>
+                        <input type="text" class="form-control" id="company" name="company">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="budget" class="form-label">Presupuesto aproximado</label>
+                    <select class="form-select" id="budget" name="budget">
+                        <option value="" selected disabled>Selecciona un rango</option>
+                        <option value="500-1000">$500 - $1,000</option>
+                        <option value="1000-2500">$1,000 - $2,500</option>
+                        <option value="2500-5000">$2,500 - $5,000</option>
+                        <option value="5000+">Más de $5,000</option>
+                        <option value="por-definir">Por definir</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="message" class="form-label">Describe tu proyecto *</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" required placeholder="Cuéntanos sobre tu empresa, objetivos, ideas..."></textarea>
+                    <div class="invalid-feedback">Por favor describe tu proyecto.</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">¿Cómo nos conociste?</label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="referral" id="referral-google" value="Google">
+                                <label class="form-check-label" for="referral-google">
+                                    Google / Búsqueda
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="referral" id="referral-social" value="Redes Sociales">
+                                <label class="form-check-label" for="referral-social">
+                                    Redes Sociales
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="referral" id="referral-recomendacion" value="Recomendación">
+                                <label class="form-check-label" for="referral-recomendacion">
+                                    Recomendación
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="referral" id="referral-otro" value="Otro">
+                                <label class="form-check-label" for="referral-otro">
+                                    Otro
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="privacy" name="privacy" required>
+                    <label class="form-check-label" for="privacy">
+                        Acepto la <a href="#" style="color: var(--turquoise-primary);">política de privacidad</a> y el tratamiento de mis datos *
+                    </label>
+                    <div class="invalid-feedback">Debes aceptar la política de privacidad.</div>
+                </div>
+                
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter">
+                    <label class="form-check-label" for="newsletter">
+                        Me gustaría recibir novedades y tips de marketing
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    <span class="spinner-border spinner-border-sm d-none me-2" role="status"></span>
+                    Enviar Mensaje
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- jQuery UI -->
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Service Slider
+            $("#service-slider").slider({
+                range: "min",
+                value: 0,
+                min: 0,
+                max: 3,
+                step: 1,
+                slide: function(event, ui) {
+                    updateServiceDetails(ui.value);
+                },
+                change: function(event, ui) {
+                    updateServiceDetails(ui.value);
+                }
+            });
+            
+            // Service labels click
+            $(".service-label").click(function() {
+                var value = $(this).data("value");
+                $("#service-slider").slider("value", value);
+                updateServiceDetails(value);
+            });
+            
+            // Service details data
+            var services = [
+                {
+                    title: "Branding",
+                    features: [
+                        "Diseño de logotipo profesional",
+                        "Manual de identidad visual",
+                        "Paleta de colores personalizada",
+                        "Selección de tipografías",
+                        "Diseño de papelería corporativa"
+                    ],
+                    timeline: [
+                        "Análisis: 1 semana",
+                        "Desarrollo: 2 semanas",
+                        "Revisiones: 1 semana",
+                        "Entrega: 1 semana"
+                    ]
+                },
+                {
+                    title: "Diseño Web",
+                    features: [
+                        "Diseño web responsivo",
+                        "Optimización SEO básica",
+                        "Integración redes sociales",
+                        "Formulario de contacto",
+                        "Panel de administración"
+                    ],
+                    timeline: [
+                        "Planificación: 1 semana",
+                        "Diseño: 2 semanas",
+                        "Desarrollo: 3 semanas",
+                        "Pruebas: 1 semana"
+                    ]
+                },
+                {
+                    title: "Marketing Digital",
+                    features: [
+                        "Estrategia de contenido",
+                        "Gestión de redes sociales",
+                        "Campañas publicitarias",
+                        "Email marketing",
+                        "Análisis de métricas"
+                    ],
+                    timeline: [
+                        "Auditoría: 1 semana",
+                        "Estrategia: 2 semanas",
+                        "Implementación: continua",
+                        "Optimización: mensual"
+                    ]
+                },
+                {
+                    title: "Foto & Video",
+                    features: [
+                        "Sesión fotográfica profesional",
+                        "Edición y retoque",
+                        "Video corporativo",
+                        "Animaciones básicas",
+                        "Fotos para redes sociales"
+                    ],
+                    timeline: [
+                        "Preproducción: 1 semana",
+                        "Sesión: 1-2 días",
+                        "Postproducción: 2 semanas",
+                        "Entrega: 1 semana"
+                    ]
+                }
+            ];
+            
+            // Update service details
+            function updateServiceDetails(index) {
+                var service = services[index];
+                
+                // Update title
+                $("#service-title").text(service.title);
+                $("#selected-service").val(service.title);
+                $("#selected-service-text").text(service.title);
+                
+                // Update features
+                var featuresHtml = '';
+                service.features.forEach(function(feature) {
+                    featuresHtml += '<div class="feature-item">';
+                    featuresHtml += '<i class="bi bi-check-circle"></i>';
+                    featuresHtml += '<span>' + feature + '</span>';
+                    featuresHtml += '</div>';
+                });
+                $("#service-features").html(featuresHtml);
+                
+                // Update timeline
+                var timelineHtml = '';
+                service.timeline.forEach(function(timeline) {
+                    timelineHtml += '<div class="feature-item">';
+                    timelineHtml += '<i class="bi bi-clock"></i>';
+                    timelineHtml += '<span>' + timeline + '</span>';
+                    timelineHtml += '</div>';
+                });
+                $("#service-timeline").html(timelineHtml);
+                
+                // Update active label
+                $(".service-label").removeClass("active");
+                $(".service-label[data-value='" + index + "']").addClass("active");
+            }
+            
+            // Initialize service details
+            updateServiceDetails(0);
+            
+            // Form validation and submission
+            $("#contactForm").on("submit", function(e) {
+                e.preventDefault();
+                
+                if (!this.checkValidity()) {
+                    e.stopPropagation();
+                    $(this).addClass("was-validated");
+                    return;
+                }
+                
+                // Show loading state
+                $("#submit-btn").prop("disabled", true);
+                $("#submit-btn .spinner-border").removeClass("d-none");
+                $("#submit-btn").html('<span class="spinner-border spinner-border-sm me-2" role="status"></span>Enviando...');
+                
+                // Simulate form submission
+                setTimeout(function() {
+                    // Get form data
+                    const formData = {
+                        service: $("#selected-service").val(),
+                        name: $("#name").val(),
+                        email: $("#email").val(),
+                        phone: $("#phone").val(),
+                        company: $("#company").val(),
+                        budget: $("#budget").val(),
+                        message: $("#message").val(),
+                        referral: $("input[name='referral']:checked").val(),
+                        newsletter: $("#newsletter").is(":checked")
+                    };
+                    
+                    console.log("Form data:", formData);
+                    
+                    // Show success message
+                    alert(`¡Gracias ${formData.name}! Hemos recibido tu solicitud para el servicio de ${formData.service}. Te contactaremos en 24 horas.`);
+                    
+                    // Reset form
+                    $("#contactForm")[0].reset();
+                    $("#contactForm").removeClass("was-validated");
+                    
+                    // Reset button state
+                    $("#submit-btn").prop("disabled", false);
+                    $("#submit-btn .spinner-border").addClass("d-none");
+                    $("#submit-btn").html('Enviar Mensaje');
+                    
+                    // Reset service selector to default
+                    $("#service-slider").slider("value", 0);
+                    updateServiceDetails(0);
+                    
+                }, 2000);
+            });
+            
+            // Real-time validation
+            $("#contactForm input, #contactForm textarea").on("blur", function() {
+                if (this.checkValidity()) {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                } else {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                }
+            });
+        });
+
+          $(document).ready(function() {
+            // Navbar scroll effect
+            $(window).scroll(function() {
+                if ($(window).scrollTop() > 50) {
+                    $('.navbar').addClass('scrolled');
+                } else {
+                    $('.navbar').removeClass('scrolled');
+                }
+                
+                // Active nav link on scroll
+                var scrollDistance = $(window).scrollTop() + 100;
+                
+                $('section').each(function(i) {
+                    if ($(this).position().top <= scrollDistance) {
+                        $('.navbar-nav .nav-link.active').removeClass('active');
+                        $('.navbar-nav .nav-link').eq(i).addClass('active');
+                    }
+                });
+            }).scroll();
+            
+            // Smooth scrolling for nav links
+            $('a.nav-link').on('click', function(event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    var hash = this.hash;
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 70
+                    }, 800, function() {
+                        window.location.hash = hash;
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
